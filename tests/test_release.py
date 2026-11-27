@@ -15,6 +15,10 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.targets = []
+        self.text = []
+
+    def handle_data(self, data):
+        self.text.append(data)
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
@@ -43,5 +47,15 @@ def test_local_dashboard_links_resolve():
     parser.feed(page.read_text(encoding="utf-8"))
     local = [urlsplit(target).path for target in parser.targets if not urlsplit(target).scheme]
     assert any(path.endswith(".csv") for path in local)
+    assert "../data/derived/attribution.html" in local
     for path in filter(None, local):
         assert (page.parent / path).is_file(), path
+
+
+def test_publisher_credit_matches_in_both_pages():
+    credit = (DATA / "README.md").read_text().splitlines()[2]
+    for page in (ROOT / "dashboard/index.html", DATA / "attribution.html"):
+        parser = Links()
+        parser.feed(page.read_text(encoding="utf-8"))
+        assert credit in " ".join("".join(parser.text).split())
+        assert any(path.endswith(".csv") for path in parser.targets)

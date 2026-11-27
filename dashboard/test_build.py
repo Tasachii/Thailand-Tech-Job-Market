@@ -44,6 +44,8 @@ class DashboardRenderTest(unittest.TestCase):
         self.assertIn("not a census", output)
         self.assertIn("Technology mentions", output)
         self.assertIn("Download derivative CSV", output)
+        self.assertIn('id="location-feedback" aria-live="polite"', output)
+        self.assertIn("No matches among the ${displayedCities.length} displayed cities.", output)
         self.assertNotIn("fetch(", output)
         self.assertNotIn("https://cdn", output)
 

@@ -324,6 +324,8 @@ def render(payload: dict[str, Any]) -> str:
     .hidden {{ display:none!important; }}
     .location-grid,.pay-grid,.method-grid {{ display:grid; grid-template-columns:1.45fr .75fr; gap:24px; }}
     .search {{ width:100%; border:1px solid var(--rule); background:white; padding:11px 13px; color:var(--ink); }}
+    .location-filter {{ width:min(100%,320px); }}
+    .filter-feedback {{ min-height:1.2em; margin:6px 0 0; color:var(--warning); font-size:.76rem; }}
     .missingness {{ display:flex; flex-direction:column; justify-content:space-between; background:var(--ink); color:white; padding:28px; min-height:270px; }}
     .missingness .ratio {{ font:500 4rem/.9 var(--display); letter-spacing:-.05em; }}
     .missingness p {{ color:#bdc6dd; margin:12px 0 0; }}
@@ -379,7 +381,7 @@ def render(payload: dict[str, Any]) -> str:
 
     <section id="locations"><div class="shell">
       <div class="section-head"><h2>Where postings point</h2><p class="section-note">City reflects the first listed location. Multiple spellings and missing locations remain visible instead of being silently inferred.</p></div>
-      <div class="location-grid"><div class="panel"><div class="toolbar"><strong>Top stated cities</strong><input class="search" id="location-search" type="search" placeholder="Filter visible cities" aria-label="Filter visible cities"></div><ul class="bar-list" id="location-bars">{bars(payload['locations'], limit=20, searchable=True)}</ul></div>
+      <div class="location-grid"><div class="panel"><div class="toolbar"><strong>Top stated cities</strong><div class="location-filter"><input class="search" id="location-search" type="search" placeholder="Filter visible cities" aria-label="Filter visible cities" aria-describedby="location-feedback"><p class="filter-feedback" id="location-feedback" aria-live="polite"></p></div></div><ul class="bar-list" id="location-bars">{bars(payload['locations'], limit=20, searchable=True)}</ul></div>
       <aside class="missingness"><div><span class="ratio">{pct(city_known)}</span><p>{city_known:,} of {total:,} rows state a first-listed city. {city_missing:,} do not.</p></div><div class="split-track" style="--known:{city_known / total * 100:.3f}%" aria-hidden="true"><span></span></div></aside>
       <div class="coverage-strip" aria-label="Field completeness"><div class="coverage-item"><strong>{total - payload['missing_employer_jobs']:,} reported</strong><span>Employer · {payload['missing_employer_jobs']:,} missing</span></div><div class="coverage-item"><strong>{city_known:,} stated</strong><span>City · {payload['missing_city_jobs']:,} missing</span></div><div class="coverage-item"><strong>{total - payload['missing_region_jobs']:,} stated</strong><span>Region · {payload['missing_region_jobs']:,} missing</span></div></div></div>
     </div></section>
@@ -395,7 +397,7 @@ def render(payload: dict[str, Any]) -> str:
       <div class="panel" style="margin-top:32px"><div class="toolbar"><strong>Source platforms in this snapshot</strong><span class="caption">Largest observed source: {html.escape(source_top)}</span></div><ul class="bar-list">{bars(payload['sources'], limit=10)}</ul></div>
     </div></section>
   </main>
-  <footer class="shell"><span>Job data: <a href="https://headcountlabs.com">Headcount Labs</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Location data © OpenStreetMap contributors and Overture Maps. Revision <span title="{html.escape(payload['dataset_revision'])}">{html.escape(payload['dataset_revision'][:12])}</span>.</span><span><a href="../data/derived/thailand_tech_jobs_2026-10-19.csv" download>Download derivative CSV</a> · <a href="../docs/source-feasibility.md">Source notes</a></span></footer>
+  <footer class="shell"><span>Job data: Headcount Labs (<a href="https://headcountlabs.com">https://headcountlabs.com</a>), <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Job descriptions belong to their employers. Location data © OpenStreetMap contributors and Overture Maps. Revision <span title="{html.escape(payload['dataset_revision'])}">{html.escape(payload['dataset_revision'][:12])}</span>.</span><span><a href="../data/derived/thailand_tech_jobs_2026-10-19.csv" download>Download derivative CSV</a> · <a href="../data/derived/attribution.html">Data attribution</a> · <a href="../docs/source-feasibility.md">Source notes</a></span></footer>
   <script type="application/json" id="dashboard-data">{generated_data}</script>
   <script>
     const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -419,7 +421,14 @@ def render(payload: dict[str, Any]) -> str:
     }}));
     document.querySelector('#location-search').addEventListener('input', event => {{
       const query = event.target.value.trim().toLowerCase();
-      document.querySelectorAll('#location-bars .bar-row').forEach(row => row.classList.toggle('hidden', !row.dataset.search.includes(query)));
+      let visible = 0;
+      const displayedCities = document.querySelectorAll('#location-bars .bar-row');
+      displayedCities.forEach(row => {{
+        const matches = row.dataset.search.includes(query);
+        row.classList.toggle('hidden', !matches);
+        if (matches) visible += 1;
+      }});
+      document.querySelector('#location-feedback').textContent = visible ? '' : `No matches among the ${{displayedCities.length}} displayed cities. Clear the filter to show all ${{displayedCities.length}}.`;
     }});
   </script>
 </body>
