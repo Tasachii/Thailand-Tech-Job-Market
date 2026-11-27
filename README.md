@@ -2,7 +2,7 @@
 
 Only four of the 554 jobs in this snapshot disclosed pay. Two gave an hourly range in US dollars, one gave an annual range in US dollars, and one gave a monthly range in baht. I kept those units separate and made disclosure itself a dashboard metric. With a sample this thin, a single salary figure would tell a misleading story.
 
-The project follows tech jobs from Headcount Labs’ **19 October 2026** release through Python ingestion, a DuckDB warehouse, dbt tests and an offline dashboard. Every row has Thailand as its first listed country. Open the dashboard locally or inspect the row behind a chart in the downloadable CSV. [Dashboard](dashboard/index.html) · [Downloadable data and attribution](data/derived/)
+The project follows tech jobs from Headcount Labs’ **19 October 2026** release through Python ingestion, a DuckDB warehouse, dbt tests and an offline dashboard. Every row has Thailand as its first listed country. Open the dashboard locally or inspect the row behind a chart in the downloadable CSV. [Live dashboard](https://tasachii.github.io/thailand-tech-job-market/dashboard/) · [Dashboard](dashboard/index.html) · [Downloadable data and attribution](data/derived/)
 
 ![Dashboard showing 554 observed jobs, 135 reported employer names, 51 reported city values and 0.7% pay disclosure](docs/images/dashboard.png)
 
