@@ -59,3 +59,13 @@ def test_publisher_credit_matches_in_both_pages():
         parser.feed(page.read_text(encoding="utf-8"))
         assert credit in " ".join("".join(parser.text).split())
         assert any(path.endswith(".csv") for path in parser.targets)
+
+
+def test_attribution_links_resolve_alongside_the_release():
+    page = DATA / "attribution.html"
+    parser = Links()
+    parser.feed(page.read_text(encoding="utf-8"))
+    local = {target for target in parser.targets if not urlsplit(target).scheme}
+    assert {"../../dashboard/index.html", "manifest.json", "thailand_tech_jobs_2026-10-19.csv"} <= local
+    for target in local:
+        assert (page.parent / target).is_file(), target

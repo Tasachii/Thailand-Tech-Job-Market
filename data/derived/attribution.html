@@ -3,27 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data attribution · Thailand Tech Job Market Intelligence</title>
+  <title>Data attribution · Tech jobs in Thailand</title>
   <style>
-    body { max-width: 44rem; margin: 5vh auto; padding: 1.25rem; color: #182442;
-      font: 1.08rem/1.6 system-ui, sans-serif; }
-    h1 { font: bold 2.6rem/1.1 Georgia, serif; }
-    a { color: #4435ad; }
+    :root { color-scheme: light; --paper: #faf9fd; --ink: #201c30; --violet: #57449a; --rule: #ded9e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 42rem); margin: 0 auto; padding: clamp(1rem, 5vw, 3.25rem) 0; }
+    a { color: var(--violet); text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+    nav { font-size: .9rem; }
+    h1 { margin: 1.25rem 0 .55rem; font: normal clamp(2rem, 5vw, 2.8rem)/1.12 Georgia, serif; }
+    p { margin: .65rem 0; }
+    .credit { margin: 1.25rem 0; border-inline-start: 3px solid var(--violet); padding-inline-start: 1rem; }
+    .resources { border-top: 1px solid var(--rule); margin: 1.25rem 0 0; padding-top: .8rem;
+      display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
   </style>
 </head>
 <body>
   <main>
-    <a href="../../dashboard/index.html">Return to the dashboard</a>
+    <nav aria-label="Dashboard"><a href="../../dashboard/index.html">← Tech jobs in Thailand</a></nav>
     <h1>Data attribution</h1>
-    <p>Job data: Headcount Labs (<a href="https://headcountlabs.com">https://headcountlabs.com</a>),
-    <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Job descriptions belong to their employers. Location data © OpenStreetMap contributors and Overture Maps.</p>
-    <p>The <a href="thailand_tech_jobs_2026-10-19.csv" download>machine-readable derivative CSV</a>
-    uses ODbL 1.0. Headcount Labs licenses its own values under
-    <a href="https://opendatacommons.org/licenses/dbcl/1-0/">DbCL 1.0</a>.
-    Employer trademarks and personal data remain subject to their own rights.</p>
-    <p>The CSV derives from the publisher’s 19 October 2026 snapshot.
-    The <a href="manifest.json">release manifest</a> identifies the source revision and file checksums.
-    See the <a href="https://headcountlabs.com/license/">publisher’s licence notice</a> for the original terms.</p>
+    <p>The Thailand CSV derives from Headcount Labs’ 19 October 2026 snapshot.</p>
+    <p class="credit">Job data: Headcount Labs (<a href="https://headcountlabs.com">https://headcountlabs.com</a>),
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Job descriptions belong to their employers. Location data © OpenStreetMap contributors and Overture Maps.</p>
+    <p>The derivative CSV uses ODbL 1.0. Headcount Labs licenses its own field values under
+      <a href="https://opendatacommons.org/licenses/dbcl/1-0/">DbCL 1.0</a>.
+      Employer trademarks and personal data remain subject to their own rights.</p>
+    <nav class="resources" aria-label="Data and source files">
+      <a href="thailand_tech_jobs_2026-10-19.csv" download>Download CSV</a>
+      <a href="manifest.json">Release manifest</a>
+      <a href="https://headcountlabs.com/license/">Publisher’s licence</a>
+    </nav>
   </main>
 </body>
 </html>

@@ -28,7 +28,7 @@ class DashboardRenderTest(unittest.TestCase):
                     "status": "complete_range",
                     "count": 10,
                     "minimum": 30_000,
-                    "median_lower": 50_000,
+                    "median_lower": 50_000.5,
                     "median_upper": 80_000,
                     "maximum": 100_000,
                 }
@@ -40,8 +40,14 @@ class DashboardRenderTest(unittest.TestCase):
         output = render(payload)
         HTMLParser().feed(output)
 
-        self.assertIn("554 postings", output)
-        self.assertIn("not a census", output)
+        self.assertIn("<h1>Tech jobs in Thailand</h1>", output)
+        self.assertIn("554 postings. Only 10 listed pay.", output)
+        actual_pay_count = {**payload, "jobs_with_pay": 4, "missing_pay_jobs": 550}
+        self.assertIn("554 postings. Only 4 listed pay.", render(actual_pay_count))
+        opening = output.split('<section id="roles">', 1)[0]
+        self.assertIn("Data · 200", opening)
+        self.assertIn("Python · 20", opening)
+        self.assertIn(">50,000.5</td>", output)
         self.assertIn("Technology mentions", output)
         self.assertIn("Download derivative CSV", output)
         self.assertIn('id="location-feedback" aria-live="polite"', output)

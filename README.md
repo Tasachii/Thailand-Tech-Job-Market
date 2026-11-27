@@ -1,12 +1,16 @@
 # Thailand Tech Job Market Intelligence
 
-I wanted to see what a public snapshot could tell me about tech jobs in Thailand. I built a pipeline for 554 postings and a dashboard that shows employers, locations, roles, technologies mentioned in job titles, and pay disclosure. All 554 postings count toward the totals, including the 34 that have no employer name.
+I wanted to see what employers actually disclosed in their tech job postings. I used Headcount Labs’ 19 October 2026 snapshot and kept the 554 jobs that listed Thailand first.
 
-Only four postings list pay: two give an hourly range in US dollars, one gives an annual range in US dollars, and one gives a monthly range in baht. I kept the ranges separate and made pay disclosure a dashboard metric instead of turning them into one misleading salary figure.
+## Dashboard
 
-**Open the dashboard:** [online](https://tasachii.github.io/thailand-tech-job-market/dashboard/) · [as a local HTML file](dashboard/index.html) · [download the data and read its attribution](data/derived/)
+**554 postings. Only 4 listed pay.** Two gave hourly ranges in US dollars, one gave an annual range in US dollars, and one gave a monthly range in baht. The pay table keeps those units separate.
 
-![Dashboard showing 554 observed jobs, 135 reported employer names, 51 reported city values and 0.7% pay disclosure](docs/images/dashboard.png)
+Software engineering was the largest role group, with 242 postings. The technology view counts words in job titles. Java appeared in nine titles, Salesforce in seven and Python in six. You can switch between counts and shares, then explore where the jobs were listed.
+
+[Open the live dashboard](https://tasachii.github.io/thailand-tech-job-market/dashboard/) · [Open the local HTML](dashboard/index.html) · [Download the CSV](data/derived/thailand_tech_jobs_2026-10-19.csv) · [Read the data attribution](data/derived/attribution.html)
+
+![Tech jobs in Thailand dashboard showing the four pay disclosures, role counts and technologies mentioned in titles](docs/images/dashboard.png)
 
 ## What I found
 
