@@ -1,0 +1,13 @@
+{
+  "dataset": "HeadcountLabs/tech-jobs",
+  "revision": "ecbc6879abfc723db4fc4cf70ccb19314a923afe",
+  "snapshot_date": "2026-10-19",
+  "filter": "first listed location_country = TH",
+  "distinct_job_ids": 554,
+  "source_url": "https://huggingface.co/datasets/HeadcountLabs/tech-jobs/resolve/ecbc6879abfc723db4fc4cf70ccb19314a923afe/data/part-0.parquet?download=true",
+  "source_parquet_sha256": "12c8391439d58ce24698c17e88b7c63bcccfdfbf7a1001cafce55a663c084a1e",
+  "source_projection_sha256": "9afaba6a09f8b0673662e3d85eeaea9f227d2ce96ab43c2fa444a1b7ce0d9fc0",
+  "derivative_file": "thailand_tech_jobs_2026-10-19.csv",
+  "derivative_sha256": "7f41a35fa95c0673a628b1030399d8ac37277d7e5bb8c30d3d688dc02dfafa6c",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}
