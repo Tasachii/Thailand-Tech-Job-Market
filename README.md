@@ -1,26 +1,32 @@
 # Thailand Tech Job Market Intelligence
 
-Only four of the 554 jobs in this snapshot disclosed pay. Two gave an hourly range in US dollars, one gave an annual range in US dollars, and one gave a monthly range in baht. I kept those units separate and made disclosure itself a dashboard metric. With a sample this thin, a single salary figure would tell a misleading story.
+I wanted to see what a public snapshot could tell me about tech jobs in Thailand. I built a pipeline for 554 postings and a dashboard that shows employers, locations, roles, technologies mentioned in job titles, and pay disclosure. All 554 postings count toward the totals, including the 34 that have no employer name.
 
-The project follows tech jobs from Headcount Labs’ **19 October 2026** release through Python ingestion, a DuckDB warehouse, dbt tests and an offline dashboard. Every row has Thailand as its first listed country. Open the dashboard locally or inspect the row behind a chart in the downloadable CSV. [Live dashboard](https://tasachii.github.io/thailand-tech-job-market/dashboard/) · [Dashboard](dashboard/index.html) · [Downloadable data and attribution](data/derived/)
+Only four postings list pay: two give an hourly range in US dollars, one gives an annual range in US dollars, and one gives a monthly range in baht. I kept the ranges separate and made pay disclosure a dashboard metric instead of turning them into one misleading salary figure.
+
+**Open the dashboard:** [online](https://tasachii.github.io/thailand-tech-job-market/dashboard/) · [as a local HTML file](dashboard/index.html) · [download the data and read its attribution](data/derived/)
 
 ![Dashboard showing 554 observed jobs, 135 reported employer names, 51 reported city values and 0.7% pay disclosure](docs/images/dashboard.png)
 
-## What the postings show
+## What I found
 
-| Observation | Reading the number |
+| Finding | What it means |
 | --- | --- |
-| 554 distinct job IDs, 551 distinct posting URLs | A URL can appear under more than one publisher job ID. Deduplicating by URL would lose jobs. |
-| 135 distinct reported employer names | 34 jobs have an unknown employer. Those jobs stay in every overall denominator. |
-| 452 jobs state a city, 222 state a region | 102 city values and 332 region values are missing. The 51 distinct city values retain the publisher’s spellings. |
-| 44 titles mention a technology in the project’s dictionary | A title can match several technologies. The other 510 titles provide no match to these patterns. |
-| 4 jobs disclose pay, 550 omit it | Coverage is 4 ÷ 554, or 0.72%. Missing bounds remain empty in the CSV. |
+| 554 job IDs and 551 posting URLs | Some URLs belong to more than one publisher job ID, so I do not merge jobs by URL. |
+| 135 reported employer names | Another 34 postings have no employer name. They appear as Unknown and still count toward the total of 554. |
+| 452 postings state a city and 222 state a region | City is missing from 102 postings and region is missing from 332. The 51 different city values keep the publisher's original spellings. |
+| 44 titles mention at least one technology in the project's dictionary | One title can mention several technologies. The other 510 titles do not match the dictionary. |
+| 4 postings list pay and 550 do not | Pay coverage is 4 out of 554, or 0.72%. Missing pay stays empty in the CSV. |
 
-The publisher selected tech jobs using approximate English title patterns. That affects which Thai-language and uncommon titles enter the dataset. Role families and technology mentions are derived from the titles that survived this selection. The release contains one observation date, and the source URLs identify postings as they appeared then. [Publisher’s selection rules](https://huggingface.co/datasets/HeadcountLabs/tech-jobs/blob/ecbc6879abfc723db4fc4cf70ccb19314a923afe/README.md) · [Source feasibility check](docs/source-feasibility.md)
+## What this snapshot cannot show
 
-## Rebuild it
+This is one snapshot from 19 October 2026, not a trend over time or a count of every tech job in Thailand. Headcount Labs selected jobs with approximate English title patterns, so Thai-language and unusual titles may be missing. The project groups roles and finds technologies from job titles only; it does not have job-description text.
 
-The checked-in HTML opens directly in a browser. A rebuild uses Python 3.12 and Make on macOS or Linux. The first build downloads one revision-pinned Parquet file, about 49 MB, from the public publisher repository. Subsequent builds verify the local snapshot and run offline.
+Every row has Thailand as its first listed country. The source URLs show the postings as they appeared in this release. See the [publisher's selection rules](https://huggingface.co/datasets/HeadcountLabs/tech-jobs/blob/ecbc6879abfc723db4fc4cf70ccb19314a923afe/README.md) and the [source check](docs/source-feasibility.md) for the exact revision, fields, and limits.
+
+## Run it locally
+
+You need Python 3.12 and Make on macOS or Linux. The first build downloads one revision-pinned Parquet file of about 49 MB from the publisher's public repository. Later builds verify the saved snapshot and can run offline.
 
 ```sh
 make install
@@ -28,23 +34,31 @@ make build
 make test
 ```
 
-To exercise the three stages as a real Airflow DAG, install its constraints in the separate environment and run the local DAG test. It uses SQLite for orchestration metadata and exits after one run.
+The checked-in dashboard is a normal HTML file, so you can also open [dashboard/index.html](dashboard/index.html) without running a server.
+
+To run the same three stages through Airflow, install its separate environment and start the local DAG test:
 
 ```sh
 make install-airflow
 make airflow-test
 ```
 
-## From source to dashboard
+Airflow uses SQLite for its local metadata and exits after one run.
 
-| Stage | What happens |
+## How the pipeline works
+
+| Stage | What it does |
 | --- | --- |
-| Capture | Python checks the publisher revision and Parquet checksum, selects 18 fields and reads the Thailand rows in batches of 100. It checks UUID uniqueness and a second checksum before publishing the JSONL and its manifest together. |
-| Model | dbt builds employer and location dimensions, one fact per job ID, and a bridge from jobs to title-mentioned technologies. Tests reconcile source totals, pay units, missing fields and role counts. |
-| Publish | The same DuckDB marts feed the HTML and the sorted CSV. The release manifest records the publisher revision and checksums. A failed dbt test stops the normal pipeline before publication. |
+| Capture | Python checks the publisher revision and Parquet checksum, keeps 18 fields, and reads the Thailand rows in batches of 100. It checks that every job ID is a unique UUID, checks the finished data again, then publishes the JSONL file and its manifest together. |
+| Model | dbt builds employer and location tables, one fact row per job ID, and a link between jobs and technologies mentioned in their titles. Its tests check totals, missing values, pay units, and role counts. |
+| Publish | The DuckDB models produce the HTML dashboard and a sorted CSV. The release manifest records the source revision and file checksums. A failed dbt test stops the pipeline before it replaces the published files. |
 
-I use DuckDB because a reviewer can reproduce the whole analysis on a laptop. Airflow runs the same stage commands as the local build. Raw captures, database files and orchestration metadata stay local. [Ingestion](src/thai_jobs/ingest.py) · [dbt models](warehouse/models/) · [Airflow DAG](dags/thailand_tech_snapshot.py) · [Release manifest](data/derived/manifest.json)
+I chose DuckDB so the whole analysis can run on a laptop. Airflow calls the same stage commands as the local build. Raw downloads, database files, and Airflow metadata stay on the local machine.
 
-## Data licence
+[Python ingestion](src/thai_jobs/ingest.py) · [dbt models](warehouse/models/) · [Airflow DAG](dags/thailand_tech_snapshot.py) · [release manifest](data/derived/manifest.json)
 
-Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0. Job descriptions belong to their employers. Location data © OpenStreetMap contributors and Overture Maps. The derivative CSV is shared under ODbL 1.0. Headcount Labs licenses its own field values under DbCL 1.0. [Publisher licence](https://headcountlabs.com/license/) · [Derivative data notes](data/derived/README.md)
+## Data and licence
+
+Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0. Job descriptions belong to their employers. Location data © OpenStreetMap contributors and Overture Maps.
+
+The derivative CSV is shared under ODbL 1.0. Headcount Labs licenses its own field values under DbCL 1.0. Employer trademarks and personal data remain subject to their own rights. [Publisher licence](https://headcountlabs.com/license/) · [derivative data notes](data/derived/README.md)
