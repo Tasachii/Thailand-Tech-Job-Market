@@ -1,0 +1,19 @@
+name: thailand_tech_job_market
+version: 1.0.0
+config-version: 2
+profile: thailand_tech_job_market
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  thailand_tech_job_market:
+    raw:
+      +schema: raw
+      +materialized: view
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

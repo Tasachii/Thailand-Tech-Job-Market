@@ -1,0 +1,7 @@
+thailand_tech_job_market:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('THAI_JOBS_ROOT') }}/build/market.duckdb"
+      threads: 2

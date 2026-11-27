@@ -1,0 +1,66 @@
+version: 2
+models:
+  - name: raw_jobs
+    columns:
+      - name: job_id
+        data_tests: [not_null]
+  - name: stg_jobs
+    columns:
+      - name: job_id
+        data_tests: [not_null, unique]
+      - name: title
+        data_tests: [not_null]
+      - name: location_country
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['TH']
+  - name: stg_job_classification
+    columns:
+      - name: job_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_jobs')
+                field: job_id
+  - name: dim_employers
+    columns:
+      - name: employer_key
+        data_tests: [not_null, unique]
+  - name: dim_locations
+    columns:
+      - name: location_key
+        data_tests: [not_null, unique]
+  - name: fact_jobs
+    columns:
+      - name: job_id
+        data_tests: [not_null, unique]
+      - name: employer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employers')
+                field: employer_key
+      - name: location_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_key
+      - name: dataset_revision
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ecbc6879abfc723db4fc4cf70ccb19314a923afe']
+  - name: bridge_job_technologies
+    columns:
+      - name: job_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fact_jobs')
+                field: job_id
