@@ -8,7 +8,7 @@ I wanted to see what employers actually disclosed in their tech job postings. I 
 
 Software engineering was the largest role group, with 242 postings. The technology view counts words in job titles. Java appeared in nine titles, Salesforce in seven and Python in six. You can switch between counts and shares, then explore where the jobs were listed.
 
-[Open the live dashboard](https://tasachii.github.io/thailand-tech-job-market/dashboard/) · [Open the local HTML](dashboard/index.html) · [Download the CSV](data/derived/thailand_tech_jobs_2026-10-19.csv) · [Read the data attribution](data/derived/attribution.html)
+[Open the live dashboard](https://tasachii.github.io/Thailand-Tech-Job-Market/dashboard/) · [Open the local HTML](dashboard/index.html) · [Download the CSV](data/derived/thailand_tech_jobs_2026-10-19.csv) · [Read the data attribution](data/derived/attribution.html)
 
 ![Tech jobs in Thailand dashboard showing the four pay disclosures, role counts and technologies mentioned in titles](docs/images/dashboard.png)
 
