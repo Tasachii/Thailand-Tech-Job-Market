@@ -283,6 +283,7 @@ def render(payload: dict[str, Any]) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Observed Thailand tech job postings in a bounded October 2026 snapshot.">
+  <link rel="icon" href="data:,">
   <title>Tech jobs in Thailand</title>
   <style>
     :root {{ --ink:#201c30; --muted:#655f72; --paper:#faf9fd; --panel:#ffffff; --rule:#ded9e8; --signal:#57449a; --signal-2:#8b79c5; --aqua:#57449a; --warning:#8a4d28; --display:Georgia,'Times New Roman',serif; --body:system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace; }}

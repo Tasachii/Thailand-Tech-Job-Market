@@ -41,6 +41,7 @@ class DashboardRenderTest(unittest.TestCase):
         HTMLParser().feed(output)
 
         self.assertIn("<h1>Tech jobs in Thailand</h1>", output)
+        self.assertIn('<link rel="icon" href="data:,">', output)
         self.assertIn("554 postings. Only 10 listed pay.", output)
         actual_pay_count = {**payload, "jobs_with_pay": 4, "missing_pay_jobs": 550}
         self.assertIn("554 postings. Only 4 listed pay.", render(actual_pay_count))
